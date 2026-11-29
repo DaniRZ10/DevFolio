@@ -18,6 +18,7 @@ $mensaje = $_SESSION['mensaje'] ?? null;
 unset($_SESSION['mensaje']);
 
 $titulo = 'Mis proyectos';
+$scripts = ['js/proyectos.js'];
 require 'includes/cabecera.php';
 ?>
 

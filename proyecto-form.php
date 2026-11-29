@@ -153,6 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $titulo = $esEdicion ? 'Editar proyecto' : 'Nuevo proyecto';
+$scripts = ['js/validacion.js', 'js/proyectos.js'];
 require 'includes/cabecera.php';
 ?>
 
