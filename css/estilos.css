@@ -186,6 +186,11 @@ a {
   border-color: var(--df-primario);
 }
 
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--df-primario);
+  --bs-nav-pills-link-active-color: var(--df-texto-sobre-primario);
+}
+
 .tarjeta-proyecto {
   display: flex;
   flex-direction: column;
