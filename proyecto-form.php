@@ -153,6 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $titulo = $esEdicion ? 'Editar proyecto' : 'Nuevo proyecto';
+$scripts = ['js/validacion.js', 'js/proyectos.js'];
 require 'includes/cabecera.php';
 ?>
 
@@ -180,7 +181,7 @@ require 'includes/cabecera.php';
                value="<?= htmlspecialchars($proyecto['titulo']) ?>">
     </div>
 
-    <div class="mb-3">
+    <div class="mb-3" id="grupo-descripcion">
         <label for="descripcion" class="form-label">Descripción</label>
         <textarea id="descripcion" name="descripcion" class="form-control" rows="5" maxlength="2000" required><?= htmlspecialchars($proyecto['descripcion']) ?></textarea>
     </div>
@@ -200,7 +201,7 @@ require 'includes/cabecera.php';
         </select>
     </div>
 
-    <fieldset class="mb-3">
+    <fieldset class="mb-3" id="grupo-etiquetas">
         <legend class="form-label fs-6">Etiquetas (máximo 5)</legend>
         <?php foreach ($etiquetas as $etiqueta): ?>
             <div class="form-check form-check-inline">
