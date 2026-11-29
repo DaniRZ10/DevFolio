@@ -47,7 +47,7 @@ require 'includes/cabecera.php';
                 <?php foreach ($proyectos as $proyecto): ?>
                     <tr>
                         <td>
-                            <a href="proyecto.php?id=<?= $proyecto['id'] ?>"><?= htmlspecialchars($proyecto['titulo']) ?></a>
+                            <a href="proyecto.php?id=<?= $proyecto['id'] ?>" id="titulo-proyecto-<?= $proyecto['id'] ?>"><?= htmlspecialchars($proyecto['titulo']) ?></a>
                         </td>
                         <td>
                             <?php if ($proyecto['visibilidad'] === 'publico'): ?>

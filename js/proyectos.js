@@ -4,8 +4,6 @@
  * confirmación antes de eliminar, contador de caracteres y límite de etiquetas.
  */
 
-"use strict";
-
 class GestorProyectos {
     constructor() {
         // Máximo de etiquetas por proyecto (el mismo límite que comprueba el servidor)
@@ -31,9 +29,9 @@ class GestorProyectos {
 
         for (const formulario of formularios) {
             formulario.addEventListener("submit", (evento) => {
-                // El título está en el enlace de la primera celda de la fila
-                const fila = formulario.closest("tr");
-                const enlace = fila ? fila.querySelector("td a") : null;
+                // El id del proyecto está en el campo oculto del formulario y sirve para encontrar su título
+                const id = formulario.querySelector('input[name="id"]').value;
+                const enlace = document.getElementById("titulo-proyecto-" + id);
                 const titulo = enlace ? enlace.textContent : "este proyecto";
 
                 if (!window.confirm(`¿Seguro que quieres eliminar "${titulo}"? Esta acción no se puede deshacer.`)) {
@@ -54,10 +52,10 @@ class GestorProyectos {
             return;
         }
 
-        // Se crea el texto del contador y se inserta justo debajo del campo
+        // Se crea el texto del contador y se añade al final del bloque del campo, justo debajo
         const contador = document.createElement("div");
         contador.className = "form-text text-end";
-        campo.insertAdjacentElement("afterend", contador);
+        document.getElementById("grupo-descripcion").appendChild(contador);
 
         // El máximo se lee del atributo maxlength del propio HTML
         const maximo = campo.maxLength;
@@ -90,7 +88,7 @@ class GestorProyectos {
         // Aviso con el recuento, dentro del fieldset de las etiquetas
         const aviso = document.createElement("div");
         aviso.className = "form-text";
-        casillas[0].closest("fieldset").appendChild(aviso);
+        document.getElementById("grupo-etiquetas").appendChild(aviso);
 
         const actualizarAviso = (extra) => {
             aviso.textContent = `Etiquetas marcadas: ${this.etiquetasMarcadas.length} de ${this.maxEtiquetas}`
