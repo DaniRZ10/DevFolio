@@ -32,3 +32,8 @@
     background-color: var(--df-primario);
     border-color: var(--df-primario);
 }
+// Filtro de etiquetas (nav-pills): la pastilla activa con el color primario de la guía
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--df-primario);
+    --bs-nav-pills-link-active-color: var(--df-texto-sobre-primario);
+}
