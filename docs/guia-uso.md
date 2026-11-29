@@ -9,7 +9,7 @@ Esta guía describe el funcionamiento principal de **DevFolio** desde el punto d
 La aplicación está pensada para ejecutarse en entorno local mediante Apache y MariaDB/MySQL (XAMPP), accediendo a través de:
 
 ```text
-http://localhost:8080/DevFolio/
+http://localhost/DevFolio/
 ```
 
 ### 1.1. Registro e inicio de sesión
