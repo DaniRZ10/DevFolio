@@ -19,6 +19,7 @@ class GestorProyectos {
     iniciar() {
         this.activarConfirmacionEliminar();
         this.activarContador();
+        this.activarLimiteEtiquetas();
     }
 
     /**
@@ -41,6 +42,7 @@ class GestorProyectos {
             });
         }
     }
+
     /**
      * Muestra bajo la descripción cuántos caracteres lleva escritos del máximo permitido.
      */
@@ -72,7 +74,60 @@ class GestorProyectos {
         // Valor inicial: al editar un proyecto, el campo ya trae texto
         actualizar();
     }
+
+    /**
+     * Guarda en un array los ids de las etiquetas marcadas y no deja marcar más del máximo.
+     * El servidor también lo comprueba: esto solo avisa antes de enviar el formulario.
+     */
+    activarLimiteEtiquetas() {
+        const casillas = document.querySelectorAll('input[name="etiquetas[]"]');
+
+        // Estas casillas solo existen en el formulario de proyecto
+        if (casillas.length === 0) {
+            return;
+        }
+
+        // Aviso con el recuento, dentro del fieldset de las etiquetas
+        const aviso = document.createElement("div");
+        aviso.className = "form-text";
+        casillas[0].closest("fieldset").appendChild(aviso);
+
+        const actualizarAviso = (extra) => {
+            aviso.textContent = `Etiquetas marcadas: ${this.etiquetasMarcadas.length} de ${this.maxEtiquetas}`
+                + (extra ? `. ${extra}` : "");
+            aviso.classList.toggle("text-danger", Boolean(extra));
+        };
+
+        // Se rellena el array con las que ya vienen marcadas (al editar un proyecto)
+        this.etiquetasMarcadas = [];
+        for (const casilla of casillas) {
+            if (casilla.checked) {
+                this.etiquetasMarcadas.push(casilla.value);
+            }
+        }
+
+        for (const casilla of casillas) {
+            casilla.addEventListener("change", () => {
+                if (casilla.checked) {
+                    // Si ya hay el máximo, se desmarca la que se acaba de marcar
+                    if (this.etiquetasMarcadas.length >= this.maxEtiquetas) {
+                        casilla.checked = false;
+                        actualizarAviso(`No puedes marcar más de ${this.maxEtiquetas} etiquetas.`);
+                        return;
+                    }
+                    this.etiquetasMarcadas.push(casilla.value);
+                } else {
+                    // Se quita del array la etiqueta desmarcada
+                    this.etiquetasMarcadas = this.etiquetasMarcadas.filter((id) => id !== casilla.value);
+                }
+                actualizarAviso("");
+            });
+        }
+
+        actualizarAviso("");
+    }
 }
 
 // Los scripts se cargan con defer, así que cuando se ejecuta, el HTML ya está analizado
-new GestorProyectos().iniciar();
+const gestorProyectos = new GestorProyectos();
+gestorProyectos.iniciar();
