@@ -1,6 +1,6 @@
 <?php
 // archivo: includes/funciones.php
-// Funciones reutilizables para las imágenes subidas (portadas de proyectos y avatares).
+// Funciones reutilizables: imágenes subidas (portadas de proyectos y avatares) y etiquetas de los proyectos.
 
 // Tamaño máximo de una imagen: 2 MB
 const TAM_MAX_IMAGEN = 2 * 1024 * 1024;
@@ -53,4 +53,23 @@ function borrarImagen(?string $nombre): void
     if ($nombre && is_file(__DIR__ . '/../uploads/' . $nombre)) {
         unlink(__DIR__ . '/../uploads/' . $nombre);
     }
+}
+
+/**
+ * Devuelve las etiquetas de todos los proyectos agrupadas por proyecto:
+ * [id del proyecto => ['PHP', 'Bases de datos', ...]].
+ * Así cada tarjeta del listado encuentra sus etiquetas sin hacer una consulta por proyecto.
+ */
+function etiquetasPorProyecto(PDO $pdo): array
+{
+    $sql = 'SELECT pe.proyecto_id, e.nombre
+            FROM proyecto_etiqueta pe
+            JOIN etiquetas e ON e.id = pe.etiqueta_id
+            ORDER BY e.nombre';
+
+    $agrupadas = [];
+    foreach ($pdo->query($sql) as $fila) {
+        $agrupadas[$fila['proyecto_id']][] = $fila['nombre'];
+    }
+    return $agrupadas;
 }
