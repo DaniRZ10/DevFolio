@@ -1,2 +1,6 @@
 # Configuración local con credenciales (no se sube al repositorio)
 config/config.php
+
+# Imágenes subidas por los usuarios (se conserva la carpeta vacía)
+uploads/*
+!uploads/.gitkeep
