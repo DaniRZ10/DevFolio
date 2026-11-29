@@ -52,7 +52,7 @@ if ($hayUsuario) {
     <!-- Estilos propios (compilados desde scss/). Van después de Bootstrap para poder sobrescribirlo -->
     <link rel="stylesheet" href="css/estilos.css">
 
-    <!-- Tema oscurp: solo se activa si la cookie dice "oscuro" o al pulsar el botón -->
+    <!-- Tema oscuro: solo se activa si la cookie dice "oscuro" o al pulsar el botón -->
     <link rel="<?= $temaOscuro ? 'stylesheet' : 'alternate stylesheet' ?>" href="css/oscuro.css"
           id="tema-oscuro" title="Modo oscuro">
 

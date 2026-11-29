@@ -7,8 +7,6 @@
  * así todas las partes del código consultan y cambian el mismo estado.
  */
 
-"use strict";
-
 class Tema {
     // Única instancia de la clase
     static instancia;
