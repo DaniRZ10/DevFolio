@@ -18,6 +18,7 @@ class GestorProyectos {
     /** Activa cada funcionalidad. Las que no encuentran su elemento en la página no hacen nada. */
     iniciar() {
         this.activarConfirmacionEliminar();
+        this.activarContador();
     }
 
     /**
@@ -39,6 +40,37 @@ class GestorProyectos {
                 }
             });
         }
+    }
+    /**
+     * Muestra bajo la descripción cuántos caracteres lleva escritos del máximo permitido.
+     */
+    activarContador() {
+        const campo = document.getElementById("descripcion");
+
+        // Este campo solo existe en la página del formulario de proyecto
+        if (!campo) {
+            return;
+        }
+
+        // Se crea el texto del contador y se inserta justo debajo del campo
+        const contador = document.createElement("div");
+        contador.className = "form-text text-end";
+        campo.insertAdjacentElement("afterend", contador);
+
+        // El máximo se lee del atributo maxlength del propio HTML
+        const maximo = campo.maxLength;
+
+        const actualizar = () => {
+            const escritos = campo.value.length;
+            contador.textContent = `${escritos} / ${maximo} caracteres`;
+            // Aviso visual cuando quedan menos de 100 caracteres
+            contador.classList.toggle("text-danger", maximo - escritos < 100);
+        };
+
+        campo.addEventListener("input", actualizar);
+
+        // Valor inicial: al editar un proyecto, el campo ya trae texto
+        actualizar();
     }
 }
 
