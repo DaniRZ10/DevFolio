@@ -80,18 +80,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$titulo = 'Crear cuenta';
+// Validador (js/validacion.js) controla el submit de #form-registro
+$scripts = ['js/validacion.js'];
+require 'includes/cabecera.php';
 ?>
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Crear cuenta - DevFolio</title>
-    <!-- TEMPORAL: sustituir por includes/cabecera.php cuando esté la plantilla (#12) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<main class="container py-5">
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
             <h1 class="h3 mb-4">Crear cuenta</h1>
@@ -140,8 +134,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="mt-3">¿Ya tienes cuenta? <a href="login.php">Inicia sesión</a></p>
         </div>
     </div>
-</main>
-<!-- TEMPORAL: este script debe cargarse desde includes/pie.php cuando exista (#12); no cargarlo dos veces -->
-<script src="js/validacion.js"></script>
-</body>
-</html>
+<?php require 'includes/pie.php'; ?>
