@@ -14,7 +14,8 @@ class Validador {
             password: { min: 8, max: 72 },
             url: { min: 1, max: 255 },
             titulo: { min: 1, max: 150 },
-            descripcion: { min: 1, max: 2000 }
+            descripcion: { min: 1, max: 2000 },
+            bio: { min: 1, max: 500 }
         };
 
         // Expresiones regulares de cada tipo de campo
@@ -28,6 +29,7 @@ class Validador {
             // Al menos un carácter que no sea un espacio
             titulo: /\S/,
             descripcion: /\S/,
+            bio: /\S/,
             // Para la contraseña se usan dos comprobaciones: una letra y un número
             letra: /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/,
             numero: /[0-9]/
@@ -40,7 +42,8 @@ class Validador {
             password: "La contraseña debe tener entre 8 y 72 caracteres, con al menos una letra y un número.",
             url: "Introduce una URL válida que empiece por http:// o https:// (máximo 255 caracteres).",
             titulo: "El título es obligatorio y no puede superar los 150 caracteres.",
-            descripcion: "La descripción es obligatoria y no puede superar los 2000 caracteres."
+            descripcion: "La descripción es obligatoria y no puede superar los 2000 caracteres.",
+            bio: "La bio no puede superar los 500 caracteres."
         };
 
         // Avisos de error que hay en pantalla, para poder quitarlos después
@@ -212,7 +215,7 @@ class Validador {
 
 // ---------------------------------------------------------------
 // Uso en DevFolio: un único objeto Validador para los formularios de la aplicación.
-// Este archivo se carga al final del <body> (includes/pie.php), cuando los formularios ya existen.
+// Este archivo se carga con defer (includes/cabecera.php): se ejecuta cuando los formularios ya existen.
 // controlarSubmit no hace nada en las páginas que no tienen ese formulario.
 // ---------------------------------------------------------------
 const validador = new Validador();
@@ -229,4 +232,10 @@ validador.controlarSubmit("form-proyecto", [
     { id: "titulo", tipo: "titulo" },
     { id: "descripcion", tipo: "descripcion" },
     { id: "url_repo", tipo: "url", opcional: true }
+]);
+
+// Formulario de perfil (perfil.php)
+validador.controlarSubmit("form-perfil", [
+    { id: "nombre", tipo: "nombre" },
+    { id: "bio", tipo: "bio", opcional: true }
 ]);
