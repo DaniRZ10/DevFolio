@@ -81,23 +81,17 @@ WHERE visibilidad = 'publico' OR usuario_id = :usuario_id
 
 | Usuario | Email | Proyectos |
 |---|---|---|
-| Lucía Martín | `lucia@devfolio.test` | 2 públicos, 1 privado |
-| Carlos Ruiz | `carlos@devfolio.test` | 2 públicos, 1 privado |
+| Lucía Martín | `lucia@devfolio.test` | 1 público, 1 privado |
+| Carlos Ruiz | `carlos@devfolio.test` | 1 público, 1 privado |
 | Marta Gómez | `marta@devfolio.test` | 1 público, 1 privado |
-| Daniel Ríos | `daniel@devfolio.test` | — |
-| Irene Pascual | `irene@devfolio.test` | — |
-| Juan Carlos Macías | `juancarlos@devfolio.test` | — |
-| Sergio Navarro | `sergionavarro@test.com` | 1 público, 1 privado |
-| Paula Romero | `paularomero@test.com` | 2 públicos, 1 privado |
+| Daniel Ríos | `daniel@devfolio.test` | 2 públicos, 2 privados |
+| Irene Pascual | `irene@devfolio.test` | 2 públicos, 1 privado |
+| Juan Carlos Macías | `juancarlos@devfolio.test` | 2 públicos, 1 privado |
+| Paula Romero | `paularomero@test.com` | 1 público, 1 privado |
 | Álvaro Torres | `alvarotorres@test.com` | 1 público, 1 privado |
-| Elena Castillo | `elenacastillo@test.com` | 1 público, 1 privado |
-| Hugo Morales | `hugomorales@test.com` | 1 público, 1 privado |
 | Nerea Ortega | `nereaortega@test.com` | 2 públicos, 1 privado |
-| Adrián Vidal | `adrianvidal@test.com` | 1 público, 1 privado |
-| Claudia Serrano | `claudiaserrano@test.com` | 1 público, 1 privado |
-| Raúl Delgado | `rauldelgado@test.com` | 1 público, 1 privado |
-| Alba Herrera | `albaherrera@test.com` | 1 público, 1 privado |
+| Raúl Delgado | `rauldelgado@test.com` | 1 público |
 
-En total: 16 usuarios, 30 proyectos (17 públicos y 13 privados), las 7 etiquetas y 49 relaciones entre proyectos y etiquetas. Todos los usuarios tienen un avatar en `uploads/semilla/`.
+En total: 10 usuarios, 24 proyectos (14 públicos y 10 privados), las 7 etiquetas y 42 relaciones entre proyectos y etiquetas. Todos los usuarios tienen un avatar en `uploads/semilla/` y todos los proyectos una portada en `uploads/semilla/portadas/`. La URL de cada proyecto es un repositorio real del grupo en GitHub.
 
 La contraseña inicial de todos es `Prueba123`.
