@@ -39,7 +39,7 @@ require 'includes/cabecera.php';
                 <tr>
                     <th scope="col">Título</th>
                     <th scope="col">Visibilidad</th>
-                    <th scope="col">Fecha</th>
+                    <th scope="col" class="d-none d-sm-table-cell">Fecha</th>
                     <th scope="col">Acciones</th>
                 </tr>
             </thead>
@@ -56,7 +56,7 @@ require 'includes/cabecera.php';
                                 <span class="badge text-bg-secondary">Privado</span>
                             <?php endif; ?>
                         </td>
-                        <td><?= date('d/m/Y', strtotime($proyecto['fecha_creacion'])) ?></td>
+                        <td class="d-none d-sm-table-cell"><?= date('d/m/Y', strtotime($proyecto['fecha_creacion'])) ?></td>
                         <td>
                             <a href="proyecto-form.php?id=<?= $proyecto['id'] ?>" class="btn btn-sm btn-outline-primary">Editar</a>
                             <!-- Se elimina por POST, nunca con un enlace GET -->
