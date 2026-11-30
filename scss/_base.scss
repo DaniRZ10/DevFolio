@@ -18,6 +18,11 @@
     --bs-link-hover-color: var(--df-primario-hover);
     --bs-link-hover-color-rgb: var(--df-primario-hover-rgb);
     --bs-body-font-family: #{$fuente-texto};
+    // Colores de validación de los formularios con los de la guía de estilo
+    --bs-form-invalid-color: var(--df-error);
+    --bs-form-invalid-border-color: var(--df-error);
+    --bs-form-valid-color: var(--df-acento);
+    --bs-form-valid-border-color: var(--df-acento);
 }
 
 body {

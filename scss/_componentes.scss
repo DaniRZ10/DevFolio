@@ -56,21 +56,3 @@
     background-color: var(--df-etiqueta-fondo);
     border-radius: 999px;
 }
-
-// Mensaje de confirmación o error tras un formulario
-.mensaje {
-    padding: espacio(1.5) espacio(2);
-    background-color: var(--df-superficie);
-    border: 1px solid var(--df-borde);
-    border-left-width: 4px;
-    border-radius: $radio;
-
-    &--exito {
-        border-left-color: var(--df-acento);
-    }
-
-    &--error {
-        border-left-color: var(--df-error);
-        color: var(--df-error);
-    }
-}

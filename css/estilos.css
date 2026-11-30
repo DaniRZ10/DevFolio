@@ -27,6 +27,10 @@
   --bs-link-hover-color: var(--df-primario-hover);
   --bs-link-hover-color-rgb: var(--df-primario-hover-rgb);
   --bs-body-font-family: Inter, system-ui, sans-serif;
+  --bs-form-invalid-color: var(--df-error);
+  --bs-form-invalid-border-color: var(--df-error);
+  --bs-form-valid-color: var(--df-acento);
+  --bs-form-valid-border-color: var(--df-acento);
 }
 
 body {
@@ -238,19 +242,4 @@ a {
   color: var(--df-etiqueta-texto);
   background-color: var(--df-etiqueta-fondo);
   border-radius: 999px;
-}
-
-.mensaje {
-  padding: 0.75rem 1rem;
-  background-color: var(--df-superficie);
-  border: 1px solid var(--df-borde);
-  border-left-width: 4px;
-  border-radius: 0.75rem;
-}
-.mensaje--exito {
-  border-left-color: var(--df-acento);
-}
-.mensaje--error {
-  border-left-color: var(--df-error);
-  color: var(--df-error);
 }
