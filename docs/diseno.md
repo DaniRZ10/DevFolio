@@ -78,7 +78,7 @@ Todos los pares de texto cumplen WCAG AA (4,5:1). Ratios calculados con la fórm
 - Espacios múltiplos de **8 px** con la función `espacio($factor)` de SCSS.
 - Radios: tarjetas 12 px (`$radio`), botones y campos los de Bootstrap (6 px) y etiquetas en forma de pastilla.
 - Altura mínima de **44 px** en los enlaces del menú y el botón de tema (objetivo táctil WCAG, mixin `objetivo-tactil`).
-- Diseño **mobile first**: los estilos base son para móvil y el mixin `desde($ancho)` añade las media queries desde 768 px.
+- Diseño **mobile first**: los estilos base son para móvil y el mixin `desde($ancho)` añade las media queries desde 768 px. El menú se pliega en un botón por debajo de 992 px y, en móvil, la tabla de Mis proyectos oculta la columna de fecha.
 
 ### 5.4. Botones y estados
 
