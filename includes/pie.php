@@ -1,5 +1,6 @@
 <?php
-
+// archivo: includes/pie.php
+// Plantilla común: cierre del contenido y pie con los enlaces a «Cómo funciona» y a los créditos.
 ?>
 </main>
 

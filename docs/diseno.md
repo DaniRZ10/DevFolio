@@ -18,15 +18,13 @@
 
 Hechos en Figma partiendo de un boceto previo en Canva: [DevFolio · Wireframes](https://www.figma.com/design/JPOOL9VKvoa8ncjovC3bNu). Cada vista está en escritorio (1440 px) y móvil (390 px), en tema claro y oscuro. Los componentes (tarjeta, etiqueta, botones, campo, navegación) están en la página *Componentes* y se reutilizan en todas las vistas.
 
-| Vista | Escritorio | Móvil |
-|---|---|---|
-| Inicio / listado | ![](img/wireframes/01-inicio-escritorio.png) | ![](img/wireframes/01-inicio-movil.png) |
-| Portfolio de un alumno | ![](img/wireframes/02-portfolio-escritorio.png) | ![](img/wireframes/02-portfolio-movil.png) |
-| Detalle de proyecto | ![](img/wireframes/03-detalle-escritorio.png) | ![](img/wireframes/03-detalle-movil.png) |
-| Formulario de proyecto | ![](img/wireframes/04-formulario-escritorio.png) | ![](img/wireframes/04-formulario-movil.png) |
-| Editar perfil | ![](img/wireframes/05-perfil-escritorio.png) | ![](img/wireframes/05-perfil-movil.png) |
-
-Las versiones en oscuro están en la misma carpeta con el sufijo `-oscuro`.
+| Vista | Escritorio | Móvil | Tema oscuro |
+|---|---|---|---|
+| Inicio / listado | ![](img/wireframes/01-inicio-escritorio.png) | ![](img/wireframes/01-inicio-movil.png) | [Escritorio](img/wireframes/01-inicio-escritorio-oscuro.png) · [Móvil](img/wireframes/01-inicio-movil-oscuro.png) |
+| Portfolio de un alumno | ![](img/wireframes/02-portfolio-escritorio.png) | ![](img/wireframes/02-portfolio-movil.png) | [Escritorio](img/wireframes/02-portfolio-escritorio-oscuro.png) · [Móvil](img/wireframes/02-portfolio-movil-oscuro.png) |
+| Detalle de proyecto | ![](img/wireframes/03-detalle-escritorio.png) | ![](img/wireframes/03-detalle-movil.png) | [Escritorio](img/wireframes/03-detalle-escritorio-oscuro.png) · [Móvil](img/wireframes/03-detalle-movil-oscuro.png) |
+| Formulario de proyecto | ![](img/wireframes/04-formulario-escritorio.png) | ![](img/wireframes/04-formulario-movil.png) | [Escritorio](img/wireframes/04-formulario-escritorio-oscuro.png) · [Móvil](img/wireframes/04-formulario-movil-oscuro.png) |
+| Editar perfil | ![](img/wireframes/05-perfil-escritorio.png) | ![](img/wireframes/05-perfil-movil.png) | [Escritorio](img/wireframes/05-perfil-escritorio-oscuro.png) · [Móvil](img/wireframes/05-perfil-movil-oscuro.png) |
 
 Los wireframes recogen la idea completa del producto. Para ajustar el alcance a esta entrega, estas partes quedan **fuera de la versión actual** y se dejan como posibles ampliaciones:
 
@@ -109,7 +107,7 @@ Todos los cambios llevan una transición de 0,2 s.
 
 ## 7. Logo SVG: de Figma al código
 
-**Diseño en Figma:** un frame de 40×40 con un marco de esquinas cortadas (la misma forma que el avatar de los wireframes) y los símbolos `</>` hechos con tres trazos. Se exporta como SVG a `assets/img/vector/logo-devfolio.svg`.
+**Diseño en Figma:** un frame de 40×40 con un marco de esquinas cortadas (la misma forma que el avatar de los wireframes) y los símbolos `</>` hechos con tres trazos. Se exporta como SVG; el archivo exportado se guarda como evidencia en [`docs/img/logo-figma.svg`](img/logo-figma.svg), porque la web usa la versión integrada en la cabecera.
 
 **Qué genera Figma** (resumido):
 

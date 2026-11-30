@@ -71,12 +71,14 @@ Se ha comprobado con una página auxiliar local que carga la aplicación en marc
 
 ## 6. Navegadores y multimedia
 
-| Nº | Prueba | Chrome | Edge | Firefox | Evidencia |
-|---|---|---|---|---|---|
-| N1 | Inicio: listado de tarjetas con etiquetas | Correcto | Correcto | Correcto | [Chrome](img/pruebas-listado.jpg) · [Edge](img/pruebas-edge-inicio.jpg) · [Firefox](img/pruebas-firefox-inicio.jpg) |
-| N2 | Vídeo con controles | Correcto (usa la fuente WebM) | Correcto | Correcto | [Chrome](img/pruebas-video-chrome.jpg) · [Edge](img/pruebas-edge-video.jpg) · [Firefox](img/pruebas-firefox-video.jpg) |
-| N3 | Animación GIF e imágenes WebP | Correcto | Pendiente | Pendiente | [captura](img/pruebas-responsive-como-funciona.jpg) |
-| N4 | Audio con controles | Pendiente del archivo | Pendiente del archivo | Pendiente del archivo | — |
+| Nº | Prueba | Chrome | Edge | Firefox | Móvil (390 px) | Evidencia |
+|---|---|---|---|---|---|---|
+| N1 | Inicio: listado de tarjetas con etiquetas | Correcto | Correcto | Correcto | Correcto (menú plegado en el botón) | [Chrome](img/pruebas-listado.jpg) · [Edge](img/pruebas-edge-inicio.jpg) · [Firefox](img/pruebas-firefox-inicio.jpg) · [Móvil](img/pruebas-movil-menu.jpg) |
+| N2 | Vídeo con controles | Correcto (usa la fuente WebM) | Correcto | Correcto | Correcto | [Chrome](img/pruebas-video-chrome.jpg) · [Edge](img/pruebas-edge-video.jpg) · [Firefox](img/pruebas-firefox-video.jpg) · [Móvil](img/pruebas-movil-video.jpg) |
+| N3 | Animación GIF e imágenes WebP | Correcto | — | — | Correcto | [Chrome](img/pruebas-responsive-como-funciona.jpg) · [Móvil](img/pruebas-movil-audio.jpg) |
+| N4 | Audio con controles | Correcto (usa la fuente OGG) | — | — | Correcto | [Móvil](img/pruebas-movil-audio.jpg) |
+
+En Edge y Firefox se comprobaron el inicio y la reproducción del vídeo (N1 y N2). La columna «Móvil» es la vista de 390 px de ancho (el de un móvil actual) cargada en Chrome con la página auxiliar del apartado 5.
 
 ## 7. Validación de las hojas de estilo
 
@@ -96,4 +98,5 @@ Las dos hojas compiladas se han validado con el [Servicio de Validación de CSS 
 | Los bordes de los campos de formulario casi no se distinguían del fondo | Borde con el color secundario de la guía (contraste superior a 3:1) |
 | Las etiquetas del detalle salían subrayadas como enlaces normales | Estilo propio `a.etiqueta` sin subrayado y con cambio de color al pasar el ratón o al recibir el foco |
 | En modo oscuro el botón «Seleccionar archivo» seguía con fondo claro y su texto no se leía, y la flecha de los desplegables apenas se veía | El botón toma los colores del tema (`::file-selector-button`) y la flecha del desplegable usa el color secundario en `oscuro.scss` |
+| El audio llegaba con un volumen bajo (−23 LUFS) y sin margen al empezar | Normalizado a −16 LUFS, con 0,3 s de silencio al inicio y fundidos de entrada y salida (ver el inventario multimedia) |
 | La guía de uso indicaba el puerto 8080 | Se corrigió a `http://localhost/DevFolio/` |
