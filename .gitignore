@@ -1,6 +1,6 @@
 # Configuración local con credenciales (no se sube al repositorio)
 config/config.php
 
-# Imágenes subidas por los usuarios: no se suben, salvo los avatares de los datos de prueba
+# Imágenes subidas por los usuarios: no se suben, salvo los avatares y portadas de los datos de prueba
 uploads/*
 !uploads/semilla/
