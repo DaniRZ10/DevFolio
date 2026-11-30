@@ -87,5 +87,17 @@ WHERE visibilidad = 'publico' OR usuario_id = :usuario_id
 | Daniel Ríos | `daniel@devfolio.test` | — |
 | Irene Pascual | `irene@devfolio.test` | — |
 | Juan Carlos Macías | `juancarlos@devfolio.test` | — |
+| Sergio Navarro | `sergionavarro@test.com` | 1 público, 1 privado |
+| Paula Romero | `paularomero@test.com` | 2 públicos, 1 privado |
+| Álvaro Torres | `alvarotorres@test.com` | 1 público, 1 privado |
+| Elena Castillo | `elenacastillo@test.com` | 1 público, 1 privado |
+| Hugo Morales | `hugomorales@test.com` | 1 público, 1 privado |
+| Nerea Ortega | `nereaortega@test.com` | 2 públicos, 1 privado |
+| Adrián Vidal | `adrianvidal@test.com` | 1 público, 1 privado |
+| Claudia Serrano | `claudiaserrano@test.com` | 1 público, 1 privado |
+| Raúl Delgado | `rauldelgado@test.com` | 1 público, 1 privado |
+| Alba Herrera | `albaherrera@test.com` | 1 público, 1 privado |
+
+En total: 16 usuarios, 30 proyectos (17 públicos y 13 privados), las 7 etiquetas y 49 relaciones entre proyectos y etiquetas. Todos los usuarios tienen un avatar en `uploads/semilla/`.
 
 La contraseña inicial de todos es `Prueba123`.

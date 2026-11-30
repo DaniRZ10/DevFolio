@@ -15,7 +15,7 @@ Pruebas manuales hechas sobre la instalación local descrita en [instalacion.md]
 
 | Nº | Prueba | Pasos | Resultado esperado | Resultado | Evidencia |
 |---|---|---|---|---|---|
-| F1 | Listado público | Abrir `index.php` sin sesión | Tarjetas con los 5 proyectos públicos; no aparecen los privados | Correcto | [captura](img/pruebas-listado.jpg) |
+| F1 | Listado público | Abrir `index.php` sin sesión | Tarjetas con los 17 proyectos públicos; no aparecen los privados | Correcto | [captura](img/pruebas-listado.jpg) |
 | F2 | Filtro por etiqueta | Pulsar la etiqueta **Java** | Solo «Tres en raya en Java» y la pastilla Java activa | Correcto | [captura](img/pruebas-filtro-etiqueta.jpg) |
 | F3 | Detalle de proyecto | Abrir un proyecto desde su tarjeta | Título, autor, fecha, etiquetas, descripción y enlace al repositorio | Correcto | [captura](img/pruebas-detalle.jpg) |
 | F4 | Registro con datos no válidos | Nombre `J4`, email sin @ y contraseña corta → **Crear cuenta** | El JavaScript bloquea el envío y marca los tres campos con su mensaje | Correcto | [captura](img/pruebas-registro-errores.jpg) |
