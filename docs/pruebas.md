@@ -54,6 +54,7 @@ Pruebas manuales hechas sobre la instalación local descrita en [instalacion.md]
 | J3 | Contador de caracteres | Escribir en la descripción | Se actualiza en cada `input` y se pone en rojo cuando quedan menos de 100 | Correcto | [captura](img/guia-contador-descripcion.png) |
 | J4 | Confirmación al eliminar | Pulsar **Eliminar** y luego **Cancelar** | `window.confirm` con el título del proyecto; al cancelar no se borra | Correcto | [captura](img/guia-confirmar-eliminar.png) |
 | J5 | Cookie del tema | Pulsar **Modo oscuro** y recargar; F12 → **Aplicación** → **Cookies** | Se guarda `tema=oscuro` (1 año, `SameSite=Lax`) y al recargar la página ya sale en oscuro, sin parpadeo | Correcto | [captura](img/pruebas-tema-oscuro.jpg) |
+| J6 | Logo interactivo | Pasar el ratón por el logo o llegar a él con el tabulador | Los corchetes se separan, la barra gira y el marco cambia al color primario, con transición de 0,2 s | Correcto | [captura](img/pruebas-logo-hover.png) (arriba normal, abajo con el ratón encima) |
 
 ## 5. Diseño responsive
 
