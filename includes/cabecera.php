@@ -1,4 +1,6 @@
 <?php
+// archivo: includes/cabecera.php
+// Plantilla común: <head> con hojas de estilo y scripts, tema guardado en la cookie y menú de navegación.
 
 // La sesión puede venir ya iniciada (includes/sesion.php) pero si no, se inicia aquí para saber si hay usuario
 if (session_status() === PHP_SESSION_NONE) {
