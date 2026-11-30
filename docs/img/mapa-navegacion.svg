@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Inter, Arial, sans-serif">
+  <title>Mapa de navegación de DevFolio</title>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .zona { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.5; }
+      .zona-privada { fill: #EEF2FF; stroke: #4338CA; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .titulo-zona { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .caja { fill: #F8FAFC; stroke: #4338CA; stroke-width: 1.5; }
+      .caja-comun { fill: #CCFBF1; stroke: #0F766E; stroke-width: 1.5; }
+      .texto { font-size: 14px; font-weight: 600; fill: #0F172A; }
+      .archivo { font-size: 11px; fill: #475569; font-family: "JetBrains Mono", monospace; }
+      .linea { stroke: #475569; stroke-width: 1.5; fill: none; marker-end: url(#flecha); }
+      .nota { font-size: 12px; fill: #475569; }
+    </style>
+  </defs>
+
+  <!-- Plantilla común -->
+  <rect class="caja-comun" x="20" y="16" width="920" height="52" rx="10"/>
+  <text class="texto" x="40" y="40">Cabecera y pie comunes (en todas las páginas)</text>
+  <text class="archivo" x="40" y="58">includes/cabecera.php · includes/pie.php — menú: Inicio · Portfolios · Cómo funciona · tema claro/oscuro</text>
+
+  <!-- Zona pública -->
+  <rect class="zona" x="20" y="88" width="560" height="452" rx="12"/>
+  <text class="titulo-zona" x="40" y="116">Zona pública (sin sesión)</text>
+
+  <rect class="caja" x="40" y="136" width="200" height="56" rx="8"/>
+  <text class="texto" x="56" y="160">Inicio</text>
+  <text class="archivo" x="56" y="180">index.php?etiqueta=</text>
+
+  <rect class="caja" x="340" y="136" width="200" height="56" rx="8"/>
+  <text class="texto" x="356" y="160">Portfolios</text>
+  <text class="archivo" x="356" y="180">portfolios.php</text>
+
+  <rect class="caja" x="340" y="256" width="200" height="56" rx="8"/>
+  <text class="texto" x="356" y="280">Portfolio de un alumno</text>
+  <text class="archivo" x="356" y="300">portfolio.php?u=</text>
+
+  <rect class="caja" x="40" y="256" width="200" height="56" rx="8"/>
+  <text class="texto" x="56" y="280">Detalle de proyecto</text>
+  <text class="archivo" x="56" y="300">proyecto.php?id=</text>
+
+  <rect class="caja" x="40" y="376" width="200" height="56" rx="8"/>
+  <text class="texto" x="56" y="400">Cómo funciona</text>
+  <text class="archivo" x="56" y="420">acerca.php · #creditos</text>
+
+  <rect class="caja" x="340" y="376" width="200" height="56" rx="8"/>
+  <text class="texto" x="356" y="400">Iniciar sesión</text>
+  <text class="archivo" x="356" y="420">login.php</text>
+
+  <rect class="caja" x="340" y="464" width="200" height="56" rx="8"/>
+  <text class="texto" x="356" y="488">Registrarse</text>
+  <text class="archivo" x="356" y="508">registro.php</text>
+
+  <!-- Enlaces de la zona pública -->
+  <path class="linea" d="M140 192 V256"/>
+  <text class="nota" x="148" y="230">tarjeta</text>
+  <path class="linea" d="M440 192 V256"/>
+  <path class="linea" d="M340 284 H240"/>
+  <text class="nota" x="262" y="276">tarjeta</text>
+  <path class="linea" d="M240 300 H340" />
+  <text class="nota" x="262" y="318">autor</text>
+  <path class="linea" d="M440 464 V432"/>
+  <text class="nota" x="448" y="452">cuenta creada</text>
+
+  <!-- Zona privada -->
+  <rect class="zona-privada" x="600" y="88" width="340" height="452" rx="12"/>
+  <text class="titulo-zona" x="620" y="116">Zona privada (con sesión)</text>
+  <text class="nota" x="620" y="136">Sin sesión, redirige a login.php</text>
+
+  <rect class="caja" x="640" y="156" width="260" height="56" rx="8"/>
+  <text class="texto" x="656" y="180">Mis proyectos</text>
+  <text class="archivo" x="656" y="200">mis-proyectos.php</text>
+
+  <rect class="caja" x="640" y="256" width="260" height="56" rx="8"/>
+  <text class="texto" x="656" y="280">Nuevo / editar proyecto</text>
+  <text class="archivo" x="656" y="300">proyecto-form.php?id=</text>
+
+  <rect class="caja" x="640" y="356" width="260" height="56" rx="8"/>
+  <text class="texto" x="656" y="380">Eliminar proyecto (POST)</text>
+  <text class="archivo" x="656" y="400">proyecto-eliminar.php</text>
+
+  <rect class="caja" x="640" y="456" width="125" height="56" rx="8"/>
+  <text class="texto" x="652" y="480">Mi perfil</text>
+  <text class="archivo" x="652" y="500">perfil.php</text>
+
+  <rect class="caja" x="775" y="456" width="125" height="56" rx="8"/>
+  <text class="texto" x="787" y="480">Cerrar sesión</text>
+  <text class="archivo" x="787" y="500">logout.php</text>
+
+  <path class="linea" d="M770 212 V256"/>
+  <path class="linea" d="M680 212 C620 240 620 340 640 384"/>
+  <path class="linea" d="M860 256 C890 236 890 224 860 212"/>
+  <text class="nota" x="868" y="244">guardar</text>
+
+  <!-- Del login a la zona privada -->
+  <path class="linea" d="M540 404 C590 404 600 200 640 184"/>
+  <text class="nota" x="556" y="352">entrar</text>
+</svg>
