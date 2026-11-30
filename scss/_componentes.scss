@@ -56,3 +56,15 @@
     background-color: var(--df-etiqueta-fondo);
     border-radius: 999px;
 }
+
+// Etiqueta que es un enlace (detalle de proyecto): sin subrayado y con cambio de color al pasar o enfocar
+a.etiqueta {
+    text-decoration: none;
+    @include transicion(color, background-color);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--df-texto-sobre-primario);
+        background-color: var(--df-primario);
+    }
+}

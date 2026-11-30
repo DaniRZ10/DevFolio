@@ -20,6 +20,8 @@
 .form-control,
 .form-select,
 .form-check-input {
+    // Borde con el color secundario para que los campos se distingan del fondo (contraste mínimo 3:1)
+    border-color: var(--df-secundario);
     @include transicion(border-color, box-shadow);
 
     &:focus {

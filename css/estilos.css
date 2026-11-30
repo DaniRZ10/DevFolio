@@ -174,6 +174,7 @@ a {
 .form-control,
 .form-select,
 .form-check-input {
+  border-color: var(--df-secundario);
   transition-property: border-color, box-shadow;
   transition-duration: 0.2s;
   transition-timing-function: ease-in-out;
@@ -242,4 +243,15 @@ a {
   color: var(--df-etiqueta-texto);
   background-color: var(--df-etiqueta-fondo);
   border-radius: 999px;
+}
+
+a.etiqueta {
+  text-decoration: none;
+  transition-property: color, background-color;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+a.etiqueta:hover, a.etiqueta:focus-visible {
+  color: var(--df-texto-sobre-primario);
+  background-color: var(--df-primario);
 }
