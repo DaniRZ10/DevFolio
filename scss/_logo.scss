@@ -1,0 +1,58 @@
+@use "mixins" as *;
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: espacio(1);
+}
+
+.logo {
+    flex-shrink: 0;
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    &__marco {
+        stroke: var(--df-decorativo);
+        @include transicion(stroke);
+    }
+
+    &__menor,
+    &__barra,
+    &__mayor {
+        stroke: var(--df-acento);
+        // Cada pieza gira y se mueve desde su propio centro
+        transform-box: fill-box;
+        transform-origin: center;
+        @include transicion(transform, stroke);
+    }
+}
+
+// Al pasar el ratón o llegar con el teclado: los corchetes se abren y la barra gira
+.marca:hover,
+.marca:focus-visible {
+    .logo__marco {
+        stroke: var(--df-primario);
+    }
+
+    .logo__menor {
+        transform: translateX(-2px);
+    }
+
+    .logo__mayor {
+        transform: translateX(2px);
+    }
+
+    .logo__barra {
+        transform: rotate(20deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo__menor,
+    .logo__barra,
+    .logo__mayor {
+        transition: none;
+    }
+}

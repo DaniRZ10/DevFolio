@@ -71,8 +71,16 @@ if ($hayUsuario) {
 <header>
     <nav class="navbar navbar-expand-md barra-nav">
         <div class="container">
-            <!-- Aquí hay que poner el logo SVG inline (issue #14) -->
-            <a class="navbar-brand marca" href="index.php">DevFolio</a>
+            <!-- Logo SVG inline -->
+            <a class="navbar-brand marca" href="index.php">
+                <svg class="logo" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                    <path class="logo__marco" d="M10 2H30L38 10V30L30 38H10L2 30V10Z"/>
+                    <path class="logo__menor" d="M15 13L9 20L15 27"/>
+                    <path class="logo__barra" d="M23 11L17 29"/>
+                    <path class="logo__mayor" d="M25 13L31 20L25 27"/>
+                </svg>
+                <span>DevFolio</span>
+            </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
                     aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir el menú">

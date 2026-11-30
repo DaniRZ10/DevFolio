@@ -19,7 +19,8 @@ $tema-claro: (
     borde: #E2E8F0,
     error: #B91C1C,
     anillo: rgba(67, 56, 202, 0.25),
-    sombra: rgba(15, 23, 42, 0.12)
+    sombra: rgba(15, 23, 42, 0.12),
+    decorativo: #22D3EE // líneas y marcos, nunca texto
 );
 
 $tema-oscuro: (
@@ -39,7 +40,8 @@ $tema-oscuro: (
     borde: #334155,
     error: #F87171,
     anillo: rgba(165, 180, 252, 0.35),
-    sombra: rgba(0, 0, 0, 0.4)
+    sombra: rgba(0, 0, 0, 0.4),
+    decorativo: #22D3EE
 );
 
 // Tipografías
