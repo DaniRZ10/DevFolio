@@ -28,7 +28,13 @@ Hechos en Figma partiendo de un boceto previo en Canva: [DevFolio · Wireframes]
 
 Las versiones en oscuro están en la misma carpeta con el sufijo `-oscuro`.
 
-Los wireframes incluyen campos que la versión actual no guarda (formación, skills del perfil, titular, enlaces y URL de la demo). Quedan como ampliación: el modelo de datos de esta entrega solo tiene nombre, biografía y avatar en el perfil, y URL del repositorio en el proyecto.
+Los wireframes recogen la idea completa del producto. Para ajustar el alcance a esta entrega, estas partes quedan **fuera de la versión actual** y se dejan como posibles ampliaciones:
+
+- **Datos que el modelo no guarda:** formación, skills, titular y enlaces del perfil; URL de la demo y galería de imágenes del proyecto. El perfil solo tiene nombre, bio y avatar, y el proyecto solo tiene la URL del repositorio.
+- **Inicio:** buscador por texto, bloque tipo terminal con cifras y paginación. El listado se filtra solo por etiqueta.
+- **Detalle:** migas de pan y ficha técnica lateral. Se ha implementado en dos columnas (ver decisiones).
+- **Tarjetas:** botón «Ver proyecto»; se entra pulsando el título.
+- **Cabecera:** botón de tema con icono de luna; en la versión actual es un botón con texto («Modo oscuro» / «Modo claro»).
 
 ## 4. Decisiones de presentación
 
@@ -36,16 +42,16 @@ Los wireframes incluyen campos que la versión actual no guarda (formación, ski
 |---|---|---|
 | Proyectos en **rejilla de tarjetas** (3 columnas en escritorio, 1 en móvil) | Lista con una fila por proyecto | La portada es lo que más llama la atención; la tarjeta deja ver imagen, autor y etiquetas sin entrar. |
 | **Filtro de etiquetas como pastillas** encima del listado | Desplegable o menú lateral | Se ven todas las tecnologías de un vistazo y se filtra con un clic; en móvil las pastillas bajan de línea. |
-| Detalle con **ficha técnica lateral** (tecnologías, enlaces, acciones del autor) | Todo en una sola columna | En escritorio los enlaces importantes no se pierden al hacer scroll; en móvil la ficha pasa debajo del título. |
+| Detalle en **dos columnas**: portada a la izquierda y, a la derecha, autor, fecha, etiquetas, descripción, enlace al repositorio y acciones del autor | Ficha técnica lateral separada (como en el wireframe) o todo en una sola columna | Con pocos datos por proyecto, una ficha aparte duplicaba información; en dos columnas la portada y los enlaces se ven sin hacer scroll. En móvil todo pasa a una columna. |
 | Formulario en **una columna**, errores junto a cada campo y un resumen arriba | Solo un mensaje general | El usuario sabe qué campo falla sin buscarlo; el resumen avisa si el error queda fuera de la pantalla. |
-| **Estética tech**: esquinas cortadas, líneas de circuito bajo los títulos de sección y títulos en monoespaciada | Diseño neutro sin decoración | Encaja con un portfolio de desarrolladores y diferencia la web. El cian del boceto se usa solo en decoración porque como texto no llega al contraste mínimo. |
+| **Estética sobria con detalles técnicos**: títulos en Space Grotesk, etiquetas en monoespaciada sobre fondo teal y tarjetas que se elevan al pasar el ratón | Estética tech más marcada del boceto (esquinas cortadas, líneas de circuito bajo los títulos y color cian) | Se mantiene el aire de portfolio de desarrolladores sin recargar la interfaz ni restar protagonismo a las portadas. El cian del boceto se descartó porque como texto no llega al contraste mínimo. |
 | **Tema oscuro** como hoja alternativa con botón y cookie | Solo `prefers-color-scheme` | El usuario elige el tema y se recuerda entre visitas; PHP lee la cookie para que la página no parpadee al cargar. |
 
 ## 5. Guía de estilo
 
 ### 5.1. Colores
 
-Todos los pares de texto cumplen WCAG AA (4,5:1). Ratios calculados con la fórmula de luminancia relativa de WCAG.
+Todos los pares de texto cumplen WCAG AA (4,5:1). Ratios calculados con la fórmula de luminancia relativa de WCAG, sobre el color de fondo de cada tema (en la etiqueta, sobre su propio fondo). Los colores están definidos en `scss/_variables.scss` como mapas `$tema-claro` y `$tema-oscuro`.
 
 | Rol | Claro | Oscuro | Contraste claro / oscuro |
 |---|---|---|---|
@@ -55,10 +61,9 @@ Todos los pares de texto cumplen WCAG AA (4,5:1). Ratios calculados con la fórm
 | Texto secundario | `#475569` | `#94A3B8` | 7,24 / 6,96 |
 | Primario (enlaces, botones) | `#4338CA` | `#A5B4FC` | 7,55 / 8,96 |
 | Texto sobre primario | `#FFFFFF` | `#0F172A` | 7,90 / 8,96 |
-| Acento (éxito, títulos de sección) | `#0F766E` | `#5EEAD4` | 5,23 / 12,07 |
+| Acento (campos correctos, detalles) | `#0F766E` | `#5EEAD4` | 5,23 / 12,07 |
 | Etiqueta (texto / fondo) | `#115E59` / `#CCFBF1` | `#5EEAD4` / `#134E4A` | 6,73 / 6,41 |
-| Error | `#B91C1C` | `#F87171` | 6,47 / 5,29 |
-| Decorativo (líneas, marcos) | `#22D3EE` | `#22D3EE` | 1,81 / 9,88 (solo decoración, nunca texto) |
+| Error (avisos de validación) | `#B91C1C` | `#F87171` | 6,18 / 6,45 |
 
 ### 5.2. Tipografía
 
@@ -66,13 +71,14 @@ Todos los pares de texto cumplen WCAG AA (4,5:1). Ratios calculados con la fórm
 |---|---|---|
 | Títulos y logo | Space Grotesk 700 | h1 1,9 rem en móvil y 2,5 rem desde 768 px |
 | Texto | Inter 400–600 | 1 rem, interlineado 1,6 |
-| Código, etiquetas y títulos de sección | JetBrains Mono | 0,8–0,9 rem; títulos de sección en mayúsculas |
+| Etiquetas y código | JetBrains Mono | 0,8 rem |
 
 ### 5.3. Espaciado y formas
 
 - Espacios múltiplos de **8 px** con la función `espacio($factor)` de SCSS.
-- Radios: botones 8 px, campos y etiquetas 6 px, tarjetas sin radio con esquinas decorativas.
-- Altura mínima de **44 px** en botones y enlaces del menú (objetivo táctil WCAG).
+- Radios: tarjetas 12 px (`$radio`), botones y campos los de Bootstrap (6 px) y etiquetas en forma de pastilla.
+- Altura mínima de **44 px** en los enlaces del menú y el botón de tema (objetivo táctil WCAG, mixin `objetivo-tactil`).
+- Diseño **mobile first**: los estilos base son para móvil y el mixin `desde($ancho)` añade las media queries desde 768 px.
 
 ### 5.4. Botones y estados
 
@@ -80,7 +86,7 @@ Todos los pares de texto cumplen WCAG AA (4,5:1). Ratios calculados con la fórm
 |---|---|---|---|
 | Normal | Fondo primario | Borde y texto primario | Borde suave |
 | `:hover` | Primario más oscuro | Se rellena de primario | Sube 4 px, borde primario y sombra |
-| `:focus-visible` | Anillo de 3 px en primario | Igual | Igual que hover (`:focus-within`) |
+| `:focus-visible` | Contorno de 3 px en primario | Igual | Igual que hover (`:focus-within`) |
 | `:active` | Escala 0,97 | Escala 0,97 | — |
 | Deshabilitado | Opacidad reducida (Bootstrap) | Igual | — |
 
@@ -89,8 +95,9 @@ Todos los cambios llevan una transición de 0,2 s.
 ### 5.5. Componentes
 
 - **Tarjeta de proyecto** (`.tarjeta-proyecto`): portada 16:9, título, autor, descripción y etiquetas.
-- **Etiqueta** (`.etiqueta`): texto en monoespaciada sobre fondo teal suave, radio 6 px.
-- **Mensaje** (`.mensaje--exito`, `.mensaje--error`): borde izquierdo de 4 px en el color de estado.
+- **Etiqueta** (`.etiqueta`): texto en monoespaciada sobre fondo teal suave, en forma de pastilla.
+- **Filtro de etiquetas**: `nav-pills` de Bootstrap con la pastilla activa en el color primario.
+- **Mensajes de confirmación y error**: alertas de Bootstrap (`alert-success`, `alert-danger`, `alert-warning`, `alert-info`), que toman los colores de cada tema.
 
 ## 6. Tecnologías de diseño y plantilla común
 
