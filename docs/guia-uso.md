@@ -72,3 +72,29 @@ Durante el desarrollo y las pruebas funcionales se han utilizado las herramienta
 2. **Inspección de clases y estado interno:** Desde la consola se verificó la disponibilidad de la clase (`typeof GestorProyectos === "function"`) y el estado en tiempo real de la instancia (`gestorProyectos.etiquetasMarcadas`), confirmando que el array refleja exactamente los `value` de las etiquetas marcadas en el DOM.
 
 ![Comprobación en la consola de DevTools](img/guia-devtools-consola.png)
+---
+
+## 5. Consulta pública de proyectos y portfolios
+
+Estas páginas no necesitan sesión. Muestran solo los proyectos **públicos**; si hay una sesión iniciada, también los privados de esa persona, marcados con la insignia **Privado**.
+
+* **Inicio (`index.php`):** listado de proyectos en tarjetas con título, autor, descripción y etiquetas. Encima están las etiquetas como pastillas: al pulsar una (`index.php?etiqueta=…`) solo quedan los proyectos que la tienen y se indica cuántos hay. **Todas** quita el filtro.
+* **Detalle (`proyecto.php?id=…`):** título, autor, fecha, etiquetas (cada una lleva al listado filtrado por ella), descripción, portada si la tiene, enlace al repositorio y enlace a más proyectos del autor. A quien lo subió le aparece también el botón **Editar**. Si el proyecto no existe o es privado de otra persona, se muestra «Proyecto no disponible».
+* **Portfolios (`portfolios.php`):** lista de estudiantes con su bio y el número de proyectos públicos de cada uno.
+* **Portfolio (`portfolio.php?u=…`):** avatar, nombre, bio y proyectos de un estudiante. Es la página que se comparte con el profesorado o con las empresas.
+
+![Listado filtrado por la etiqueta Java](img/pruebas-filtro-etiqueta.jpg)
+
+![Detalle de un proyecto](img/pruebas-detalle.jpg)
+
+---
+
+## 6. Perfil, tema y página «Cómo funciona»
+
+* **Mi perfil (`perfil.php`):** permite cambiar el nombre, la bio (hasta 500 caracteres) y el avatar (JPG, PNG, WEBP o GIF de hasta 2 MB). Los cambios se ven al momento en el portfolio. El formulario se valida con el mismo `Validador` que el resto.
+* **Tema claro u oscuro:** el botón **Modo oscuro** / **Modo claro** de la cabecera cambia el tema y lo recuerda en la cookie `tema` durante un año, también al volver otro día.
+* **Cómo funciona (`acerca.php`):** explica el uso de la aplicación con una guía en seis pasos, una animación, un vídeo tutorial y su versión narrada en audio. Al final están los **créditos multimedia** (`acerca.php#creditos`), enlazados también desde el pie de todas las páginas.
+
+![Portfolio con avatar y bio](img/pruebas-perfil-portfolio.jpg)
+
+![Tema oscuro](img/pruebas-tema-oscuro.jpg)

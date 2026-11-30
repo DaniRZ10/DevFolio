@@ -69,10 +69,18 @@ if ($hayUsuario) {
 <a href="#contenido" class="saltar-contenido">Saltar al contenido</a>
 
 <header>
-    <nav class="navbar navbar-expand-md barra-nav">
+    <nav class="navbar navbar-expand-lg barra-nav">
         <div class="container">
-            <!-- Aquí hay que poner el logo SVG inline (issue #14) -->
-            <a class="navbar-brand marca" href="index.php">DevFolio</a>
+            <!-- Logo SVG inline -->
+            <a class="navbar-brand marca" href="index.php">
+                <svg class="logo" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                    <path class="logo__marco" d="M10 2H30L38 10V30L30 38H10L2 30V10Z"/>
+                    <path class="logo__menor" d="M15 13L9 20L15 27"/>
+                    <path class="logo__barra" d="M23 11L17 29"/>
+                    <path class="logo__mayor" d="M25 13L31 20L25 27"/>
+                </svg>
+                <span>DevFolio</span>
+            </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
                     aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir el menú">
@@ -89,14 +97,14 @@ if ($hayUsuario) {
                     <?php endforeach; ?>
                 </ul>
 
-                <ul class="navbar-nav align-items-md-center">
+                <ul class="navbar-nav align-items-lg-center">
                     <?php foreach ($enlacesUsuario as $archivo => $texto): ?>
                         <li class="nav-item">
                             <a class="nav-link<?= $archivo === $paginaActual ? ' active' : '' ?>" href="<?= $archivo ?>"
                                <?= $archivo === $paginaActual ? 'aria-current="page"' : '' ?>><?= $texto ?></a>
                         </li>
                     <?php endforeach; ?>
-                    <li class="nav-item ms-md-2 mt-2 mt-md-0">
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
                         <button type="button" id="btn-tema" class="btn btn-outline-primary boton-tema"
                                 aria-pressed="<?= $temaOscuro ? 'true' : 'false' ?>">
                             <?= $temaOscuro ? 'Modo claro' : 'Modo oscuro' ?>

@@ -84,6 +84,9 @@ Se elige así porque mantiene separadas estructura y comportamiento, permite reu
 | XAMPP (Apache, PHP, MariaDB) | Servidor local de desarrollo |
 | phpMyAdmin | Crear la base de datos, importar `schema.sql` y sacar el diagrama del modelo de datos (Diseñador) |
 | Sass | Compilar `scss/` a `css/estilos.css` y `css/oscuro.css` |
+| Figma | Wireframes de las vistas y logo en SVG |
+| FFmpeg | Preparar las imágenes WebP, la animación GIF, el vídeo (WebM y MP4) y el audio (OGG y MP3) de la página Cómo funciona |
+| Validador CSS del W3C | Validar `css/estilos.css` y `css/oscuro.css` |
 | Herramientas de desarrollo del navegador (F12) | Consola, inspección del DOM, cookies y modo dispositivo para probar el responsive |
 | Git, GitHub y GitHub Desktop | Control de versiones con las ramas `main` y `develop`, una rama `feature/` por tarea, issues y pull requests |
 
