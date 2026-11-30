@@ -16,6 +16,7 @@
   --df-error: #B91C1C;
   --df-anillo: rgba(67, 56, 202, 0.25);
   --df-sombra: rgba(15, 23, 42, 0.12);
+  --df-decorativo: #22D3EE;
   --bs-body-bg: var(--df-fondo);
   --bs-body-color: var(--df-texto);
   --bs-emphasis-color: var(--df-texto);
@@ -254,4 +255,57 @@ a.etiqueta {
 a.etiqueta:hover, a.etiqueta:focus-visible {
   color: var(--df-texto-sobre-primario);
   background-color: var(--df-primario);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  flex-shrink: 0;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.logo__marco {
+  stroke: var(--df-decorativo);
+  transition-property: stroke;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.logo__menor, .logo__barra, .logo__mayor {
+  stroke: var(--df-acento);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition-property: transform, stroke;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+
+.marca:hover .logo__marco,
+.marca:focus-visible .logo__marco {
+  stroke: var(--df-primario);
+}
+.marca:hover .logo__menor,
+.marca:focus-visible .logo__menor {
+  transform: translateX(-2px);
+}
+.marca:hover .logo__mayor,
+.marca:focus-visible .logo__mayor {
+  transform: translateX(2px);
+}
+.marca:hover .logo__barra,
+.marca:focus-visible .logo__barra {
+  transform: rotate(20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo__menor,
+  .logo__barra,
+  .logo__mayor {
+    transition: none;
+  }
 }
