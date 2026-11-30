@@ -81,7 +81,7 @@ require 'includes/cabecera.php';
 
 <section id="creditos" aria-labelledby="titulo-creditos">
     <h2 id="titulo-creditos" class="h4">Créditos multimedia</h2>
-    <p>Las imágenes, la animación y el vídeo son capturas de la propia aplicación preparadas por el equipo de DevFolio; el audio está grabado por el equipo. El detalle de cada recurso (formato, herramienta y cambios) está en <code>docs/inventario-multimedia.md</code>.</p>
+    <p>Las imágenes, la animación y el vídeo son capturas de la propia aplicación preparadas por el equipo de DevFolio; el audio es un texto del equipo leído con una voz sintética de TTSMaker. El detalle de cada recurso (formato, herramienta y cambios) está en <code>docs/inventario-multimedia.md</code>.</p>
     <div class="table-responsive">
         <table class="table align-middle">
             <thead>
@@ -113,9 +113,9 @@ require 'includes/cabecera.php';
                 </tr>
                 <tr>
                     <td>Audio «Cómo funciona» (OGG y MP3)</td>
-                    <td>Irene Pascual (equipo DevFolio)</td>
-                    <td>Propia</td>
-                    <td>Grabadora de voz y FFmpeg</td>
+                    <td>Texto: Irene Pascual (equipo DevFolio). Voz: TTSMaker</td>
+                    <td>Uso libre del audio generado según las condiciones de TTSMaker</td>
+                    <td>TTSMaker y FFmpeg</td>
                 </tr>
                 <tr>
                     <td>Bootstrap 5.3.3</td>

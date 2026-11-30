@@ -1,6 +1,6 @@
 # Inventario de recursos multimedia — DevFolio
 
-Todos los recursos de la aplicación son **propios**: se han hecho a partir de capturas de la propia aplicación y de una grabación de voz del equipo, así que no hay derechos de terceros. Se usan en la página **Cómo funciona** (`acerca.php`), que también recoge los créditos en su sección `#creditos`.
+Las imágenes, la animación y el vídeo son **propios**: se han hecho a partir de capturas de la propia aplicación. El audio es un texto del equipo convertido en voz con **TTSMaker**, que permite usar el audio generado, también con fines comerciales, sin atribución obligatoria. Se usan en la página **Cómo funciona** (`acerca.php`), que también recoge los créditos en su sección `#creditos`.
 
 ## 1. Recursos
 
@@ -15,7 +15,7 @@ Todos los recursos de la aplicación son **propios**: se han hecho a partir de c
 | Animación «En tres pasos» | `assets/img/raster/tres-pasos.gif` | GIF animado 640 × 360, 10 fps, 5 s, en bucle | 215 KB | Equipo DevFolio · propia | FFmpeg | Tres capturas fijas (registro, formulario y portfolio) con rótulo, fundido de 0,3 s entre ellas y paleta optimizada de 128 colores |
 | Póster del vídeo | `assets/img/raster/tutorial-poster.webp` | WebP 1280 × 720 | 8 KB | Equipo DevFolio · propia | FFmpeg | Rótulo con el título del vídeo sobre el color primario de la guía de estilo |
 | Vídeo «Publicar un proyecto» | `assets/video/tutorial-publicar-proyecto.webm` y `.mp4` | WebM (VP9) y MP4 (H.264), 1280 × 720, 30 fps, 37 s, sin sonido | 1,0 MB y 0,9 MB | Equipo DevFolio · propia | FFmpeg | 12 capturas del flujo completo con un rótulo por paso, transiciones de fundido de 0,4 s, exportación en dos formatos y `+faststart` en el MP4 para que empiece a reproducirse antes de descargarse entero |
-| Audio «Cómo funciona» | `assets/audio/como-funciona.ogg` y `.mp3` | OGG (Vorbis) y MP3 | — | Irene Pascual (equipo DevFolio) · propia | Grabadora de voz + FFmpeg | Recorte de silencios, fundido de entrada y salida, normalización del volumen y exportación en dos formatos |
+| Audio «Cómo funciona» | `assets/audio/como-funciona.ogg` y `.mp3` | OGG (Vorbis) y MP3, mono, 24 kHz, 28 s | 143 KB y 163 KB | Texto de Irene Pascual (equipo DevFolio); voz sintética generada con TTSMaker, uso libre del audio generado | TTSMaker + FFmpeg | Silencio final recortado, 0,3 s de margen al inicio, fundido de entrada y de salida, volumen normalizado a −16 LUFS y exportación en dos formatos |
 
 ## 2. Elección de formatos
 
@@ -27,7 +27,7 @@ Todos los recursos de la aplicación son **propios**: se han hecho a partir de c
 
 ## 3. Recursos de terceros
 
-No se usan imágenes, audio ni vídeo de terceros. Los únicos recursos externos son de la interfaz y se cargan por CDN:
+No se usan imágenes ni vídeo de terceros. La voz del audio se genera con una herramienta externa (TTSMaker, ver la tabla anterior). El resto de recursos externos son de la interfaz y se cargan por CDN:
 
 | Recurso | Autoría | Licencia | Origen |
 |---|---|---|---|
