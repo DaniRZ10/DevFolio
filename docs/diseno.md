@@ -64,6 +64,7 @@ Todos los pares de texto cumplen WCAG AA (4,5:1). Ratios calculados con la fórm
 | Acento (campos correctos, detalles) | `#0F766E` | `#5EEAD4` | 5,23 / 12,07 |
 | Etiqueta (texto / fondo) | `#115E59` / `#CCFBF1` | `#5EEAD4` / `#134E4A` | 6,73 / 6,41 |
 | Error (avisos de validación) | `#B91C1C` | `#F87171` | 6,18 / 6,45 |
+| Decorativo (marco del logo) | `#22D3EE` | `#22D3EE` | 1,73 / 9,88 (solo decoración, nunca texto) |
 
 ### 5.2. Tipografía
 
@@ -105,3 +106,30 @@ Todos los cambios llevan una transición de 0,2 s.
 - **Bootstrap 5.3.3 por CDN:** rejilla responsive, barra de navegación con menú hamburguesa y formularios accesibles sin reinventarlos. Se adapta a la paleta sobrescribiendo sus variables CSS.
 - **SCSS:** variables de la paleta en mapas (un mixin genera las `--df-*` de cada tema), parciales (`_base`, `_layout`, `_ajustes-bootstrap`, `_componentes`), mixins y la función de espaciado. Se entrega el SCSS y el CSS compilado.
 - **Plantilla común** (`includes/cabecera.php` y `includes/pie.php`): la cabecera, el menú, el tema y los scripts están en un solo sitio, así que todas las páginas son coherentes y un cambio se hace una sola vez.
+
+## 7. Logo SVG: de Figma al código
+
+**Diseño en Figma:** un frame de 40×40 con un marco de esquinas cortadas (la misma forma que el avatar de los wireframes) y los símbolos `</>` hechos con tres trazos. Se exporta como SVG a `assets/img/vector/logo-devfolio.svg`.
+
+**Qué genera Figma** (resumido):
+
+```xml
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 2H30L38 10V30L30 38H10L2 30V10L10 2Z" stroke="#22D3EE" stroke-width="3" stroke-linejoin="round"/>
+<path d="M15 13L9 20L15 27" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- … la barra y el corchete de cierre igual … -->
+</svg>
+```
+
+**Cambios para integrarlo en `includes/cabecera.php`:**
+
+| Código de Figma | Versión integrada | Motivo |
+|---|---|---|
+| Colores fijos (`stroke="#0F766E"`) | Clases (`logo__marco`, `logo__menor`…) con colores de las variables `--df-*` | El logo cambia solo en modo oscuro y se puede animar cada pieza por separado. |
+| `stroke-width`, `linecap` y `linejoin` repetidos en cada `path` | Una sola regla en `.logo` | Menos código y un único sitio para cambiar el grosor. |
+| Archivo externo | SVG inline dentro del enlace | Con `<img>` no se puede cambiar el color ni animar las piezas desde CSS. |
+| Sin accesibilidad | `aria-hidden="true"` y `focusable="false"` | El nombre del enlace lo da el texto "DevFolio"; el dibujo es decorativo. |
+| `width="40"` | `width="36" height="36"` | Encaja en la altura del menú y reserva el hueco para que la página no salte al cargar. |
+| Último punto repetido en el marco (`L10 2Z`) | Eliminado | `Z` ya cierra la forma. |
+
+**Interacción** (`scss/_logo.scss`): al pasar el ratón o al llegar con el tabulador (`:hover` y `:focus-visible` del enlace), los corchetes se separan 2 px, la barra gira 20° y el marco pasa al color primario, con una transición de 0,2 s. Si el sistema pide reducir el movimiento (`prefers-reduced-motion`), se quita la transición.
