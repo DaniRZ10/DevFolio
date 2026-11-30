@@ -54,7 +54,7 @@ require 'includes/cabecera.php';
         <?php foreach ($pasos as $numero => $paso): ?>
             <div class="col">
                 <figure class="figure mb-0">
-                    <img src="assets/img/raster/<?= $paso['imagen'] ?>" width="960" height="540" loading="lazy"
+                    <img src="assets/img/raster/<?= $paso['imagen'] ?>" width="960" height="476" loading="lazy"
                          class="figure-img img-fluid rounded border" alt="Captura de DevFolio: <?= $paso['titulo'] ?>">
                     <figcaption class="figure-caption">
                         <strong><?= $numero + 1 ?>. <?= $paso['titulo'] ?>.</strong> <?= $paso['texto'] ?>
