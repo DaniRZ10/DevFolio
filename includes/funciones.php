@@ -47,10 +47,11 @@ function subirImagen(array $archivo, string $prefijo): array
 
 /**
  * Borra una imagen de uploads/ si existe.
+ * Los avatares de los datos de prueba (uploads/semilla/) no se borran, porque son parte del repositorio.
  */
 function borrarImagen(?string $nombre): void
 {
-    if ($nombre && is_file(__DIR__ . '/../uploads/' . $nombre)) {
+    if ($nombre && !str_starts_with($nombre, 'semilla/') && is_file(__DIR__ . '/../uploads/' . $nombre)) {
         unlink(__DIR__ . '/../uploads/' . $nombre);
     }
 }
