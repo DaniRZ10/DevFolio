@@ -95,4 +95,5 @@ Las dos hojas compiladas se han validado con el [Servicio de Validación de CSS 
 | En móvil la tabla de **Mis proyectos** obligaba a desplazarse en horizontal | La columna de fecha se oculta por debajo de 576 px (`d-none d-sm-table-cell`) |
 | Los bordes de los campos de formulario casi no se distinguían del fondo | Borde con el color secundario de la guía (contraste superior a 3:1) |
 | Las etiquetas del detalle salían subrayadas como enlaces normales | Estilo propio `a.etiqueta` sin subrayado y con cambio de color al pasar el ratón o al recibir el foco |
+| En modo oscuro el botón «Seleccionar archivo» seguía con fondo claro y su texto no se leía, y la flecha de los desplegables apenas se veía | El botón toma los colores del tema (`::file-selector-button`) y la flecha del desplegable usa el color secundario en `oscuro.scss` |
 | La guía de uso indicaba el puerto 8080 | Se corrigió a `http://localhost/DevFolio/` |
