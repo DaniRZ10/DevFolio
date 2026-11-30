@@ -73,8 +73,8 @@ Se ha comprobado con una página auxiliar local que carga la aplicación en marc
 
 | Nº | Prueba | Chrome | Edge | Firefox | Evidencia |
 |---|---|---|---|---|---|
-| N1 | Inicio, filtro y detalle | Correcto | Pendiente | Pendiente | [Chrome](img/pruebas-listado.jpg) |
-| N2 | Vídeo con controles | Correcto (usa la fuente WebM) | Pendiente | Pendiente | [Chrome](img/pruebas-video-chrome.jpg) |
+| N1 | Inicio: listado de tarjetas con etiquetas | Correcto | Correcto | Correcto | [Chrome](img/pruebas-listado.jpg) · [Edge](img/pruebas-edge-inicio.jpg) · [Firefox](img/pruebas-firefox-inicio.jpg) |
+| N2 | Vídeo con controles | Correcto (usa la fuente WebM) | Correcto | Correcto | [Chrome](img/pruebas-video-chrome.jpg) · [Edge](img/pruebas-edge-video.jpg) · [Firefox](img/pruebas-firefox-video.jpg) |
 | N3 | Animación GIF e imágenes WebP | Correcto | Pendiente | Pendiente | [captura](img/pruebas-responsive-como-funciona.jpg) |
 | N4 | Audio con controles | Pendiente del archivo | Pendiente del archivo | Pendiente del archivo | — |
 
