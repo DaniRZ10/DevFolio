@@ -113,7 +113,7 @@ a {
 .barra-nav .nav-link.active {
   font-weight: 600;
 }
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .barra-nav {
     padding-top: 1rem;
     padding-bottom: 1rem;

@@ -25,7 +25,7 @@
         }
     }
 
-    @include desde($bp-md) {
+    @include desde($bp-lg) {
         padding-top: espacio(2);
         padding-bottom: espacio(2);
     }

@@ -69,7 +69,7 @@ if ($hayUsuario) {
 <a href="#contenido" class="saltar-contenido">Saltar al contenido</a>
 
 <header>
-    <nav class="navbar navbar-expand-md barra-nav">
+    <nav class="navbar navbar-expand-lg barra-nav">
         <div class="container">
             <!-- Aquí hay que poner el logo SVG inline (issue #14) -->
             <a class="navbar-brand marca" href="index.php">DevFolio</a>
@@ -89,14 +89,14 @@ if ($hayUsuario) {
                     <?php endforeach; ?>
                 </ul>
 
-                <ul class="navbar-nav align-items-md-center">
+                <ul class="navbar-nav align-items-lg-center">
                     <?php foreach ($enlacesUsuario as $archivo => $texto): ?>
                         <li class="nav-item">
                             <a class="nav-link<?= $archivo === $paginaActual ? ' active' : '' ?>" href="<?= $archivo ?>"
                                <?= $archivo === $paginaActual ? 'aria-current="page"' : '' ?>><?= $texto ?></a>
                         </li>
                     <?php endforeach; ?>
-                    <li class="nav-item ms-md-2 mt-2 mt-md-0">
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
                         <button type="button" id="btn-tema" class="btn btn-outline-primary boton-tema"
                                 aria-pressed="<?= $temaOscuro ? 'true' : 'false' ?>">
                             <?= $temaOscuro ? 'Modo claro' : 'Modo oscuro' ?>
