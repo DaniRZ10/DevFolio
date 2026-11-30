@@ -174,6 +174,7 @@ a {
 .form-control,
 .form-select,
 .form-check-input {
+  border-color: var(--df-secundario);
   transition-property: border-color, box-shadow;
   transition-duration: 0.2s;
   transition-timing-function: ease-in-out;
