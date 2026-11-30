@@ -30,6 +30,17 @@
     }
 }
 
+// Botón «Seleccionar archivo»: Bootstrap le da un fondo gris claro fijo que en oscuro
+// deja el texto ilegible; se usan los colores del tema para que cambie con él
+.form-control::file-selector-button {
+    background-color: var(--df-superficie);
+    color: var(--df-texto);
+}
+
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button {
+    background-color: var(--df-borde);
+}
+
 .form-check-input:checked {
     background-color: var(--df-primario);
     border-color: var(--df-primario);
