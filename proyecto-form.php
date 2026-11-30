@@ -60,7 +60,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($proyecto['descripcion'] === '' || mb_strlen($proyecto['descripcion']) > 2000) {
         $errores[] = 'La descripción es obligatoria y no puede superar los 2000 caracteres.';
     }
-    if ($proyecto['url_repo'] !== '' && (!filter_var($proyecto['url_repo'], FILTER_VALIDATE_URL) || mb_strlen($proyecto['url_repo']) > 255)) {
+    // FILTER_VALIDATE_URL admite esquemas como javascript:, por eso se exige además http o https
+    $esquemaUrl = strtolower((string) parse_url($proyecto['url_repo'], PHP_URL_SCHEME));
+    if ($proyecto['url_repo'] !== '' && (!filter_var($proyecto['url_repo'], FILTER_VALIDATE_URL)
+        || !in_array($esquemaUrl, ['http', 'https'], true) || mb_strlen($proyecto['url_repo']) > 255)) {
         $errores[] = 'La URL del repositorio no es válida.';
     }
     if (!in_array($proyecto['visibilidad'], ['publico', 'privado'], true)) {
