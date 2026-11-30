@@ -1,0 +1,52 @@
+// Botones y formularios de Bootstrap con los colores de la guía de estilo
+@use "mixins" as *;
+
+.btn {
+    @include transicion(color, background-color, border-color, box-shadow, transform);
+
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+.btn-primary {
+    @include boton-paleta;
+}
+
+.btn-outline-primary {
+    @include boton-paleta($contorno: true);
+}
+
+.form-control,
+.form-select,
+.form-check-input {
+    // Borde con el color secundario para que los campos se distingan del fondo (contraste mínimo 3:1)
+    border-color: var(--df-secundario);
+    @include transicion(border-color, box-shadow);
+
+    &:focus {
+        border-color: var(--df-primario);
+        box-shadow: 0 0 0 0.25rem var(--df-anillo);
+    }
+}
+
+// Botón «Seleccionar archivo»: Bootstrap le da un fondo gris claro fijo que en oscuro
+// deja el texto ilegible; se usan los colores del tema para que cambie con él
+.form-control::file-selector-button {
+    background-color: var(--df-superficie);
+    color: var(--df-texto);
+}
+
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button {
+    background-color: var(--df-borde);
+}
+
+.form-check-input:checked {
+    background-color: var(--df-primario);
+    border-color: var(--df-primario);
+}
+// Filtro de etiquetas (nav-pills): la pastilla activa con el color primario de la guía
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--df-primario);
+    --bs-nav-pills-link-active-color: var(--df-texto-sobre-primario);
+}

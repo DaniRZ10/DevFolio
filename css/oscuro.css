@@ -1,0 +1,29 @@
+:root {
+  --df-fondo: #0F172A;
+  --df-superficie: #1E293B;
+  --df-texto: #E2E8F0;
+  --df-texto-rgb: 226, 232, 240;
+  --df-secundario: #94A3B8;
+  --df-primario: #A5B4FC;
+  --df-primario-rgb: 165, 180, 252;
+  --df-primario-hover: #C7D2FE;
+  --df-primario-hover-rgb: 199, 210, 254;
+  --df-texto-sobre-primario: #0F172A;
+  --df-acento: #5EEAD4;
+  --df-etiqueta-fondo: #134E4A;
+  --df-etiqueta-texto: #5EEAD4;
+  --df-borde: #334155;
+  --df-error: #F87171;
+  --df-anillo: rgba(165, 180, 252, 0.35);
+  --df-sombra: rgba(0, 0, 0, 0.4);
+  --df-decorativo: #22D3EE;
+  color-scheme: dark;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2394A3B8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
