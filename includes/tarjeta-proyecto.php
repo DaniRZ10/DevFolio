@@ -10,6 +10,9 @@
         <?php if ($proyecto['portada']): ?>
             <img src="uploads/<?= htmlspecialchars($proyecto['portada']) ?>" alt="Portada de <?= htmlspecialchars($proyecto['titulo']) ?>"
                  class="tarjeta-proyecto__imagen" loading="lazy">
+        <?php else: ?>
+            <!-- Sin portada: hueco con la misma proporción para que todas las tarjetas queden alineadas -->
+            <div class="tarjeta-proyecto__imagen tarjeta-proyecto__imagen--vacia" aria-hidden="true">&lt;/&gt;</div>
         <?php endif; ?>
 
         <div class="tarjeta-proyecto__cuerpo">

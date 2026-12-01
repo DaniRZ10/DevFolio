@@ -43,6 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $avatarAnterior = $usuario['avatar'];
         if ($avatarNuevo) {
             $usuario['avatar'] = $avatarNuevo;
+        } elseif (filter_input(INPUT_POST, 'quitar_avatar')) {
+            // Si se sube una imagen nueva, manda la nueva; si no, se puede quitar la actual
+            $usuario['avatar'] = null;
         }
 
         try {
@@ -54,8 +57,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':id'     => $usuarioId,
             ]);
 
-            // Si se ha cambiado el avatar, se borra el archivo del anterior
-            if ($avatarNuevo && $avatarAnterior) {
+            // Si se ha cambiado o quitado el avatar, se borra el archivo del anterior
+            if ($avatarAnterior && $usuario['avatar'] !== $avatarAnterior) {
                 borrarImagen($avatarAnterior);
             }
 
@@ -120,6 +123,10 @@ require 'includes/cabecera.php';
         <?php if ($usuario['avatar']): ?>
             <p><img src="uploads/<?= htmlspecialchars($usuario['avatar']) ?>" alt="Avatar actual"
                     class="rounded-circle object-fit-cover" width="120" height="120"></p>
+            <div class="form-check mb-2">
+                <input type="checkbox" id="quitar_avatar" name="quitar_avatar" value="1" class="form-check-input">
+                <label for="quitar_avatar" class="form-check-label">Quitar el avatar</label>
+            </div>
         <?php endif; ?>
         <input type="file" id="avatar" name="avatar" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
     </div>

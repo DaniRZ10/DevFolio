@@ -24,6 +24,18 @@
         width: 100%;
         aspect-ratio: 16 / 9;
         object-fit: cover;
+
+        // Hueco de las tarjetas sin portada
+        &--vacia {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: $fuente-codigo;
+            font-size: 2.5rem;
+            color: var(--df-secundario);
+            background-color: var(--df-fondo);
+            border-bottom: 1px solid var(--df-borde);
+        }
     }
 
     &__cuerpo {

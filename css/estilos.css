@@ -228,6 +228,16 @@ a {
   aspect-ratio: 16/9;
   object-fit: cover;
 }
+.tarjeta-proyecto__imagen--vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 2.5rem;
+  color: var(--df-secundario);
+  background-color: var(--df-fondo);
+  border-bottom: 1px solid var(--df-borde);
+}
 .tarjeta-proyecto__cuerpo {
   display: flex;
   flex-direction: column;
