@@ -15,21 +15,23 @@ Pruebas manuales hechas sobre la instalación local descrita en [instalacion.md]
 
 | Nº | Prueba | Pasos | Resultado esperado | Resultado | Evidencia |
 |---|---|---|---|---|---|
-| F1 | Listado público | Abrir `index.php` sin sesión | Tarjetas con los 17 proyectos públicos; no aparecen los privados | Correcto | [captura](img/pruebas-listado.jpg) |
-| F2 | Filtro por etiqueta | Pulsar la etiqueta **Java** | Solo «Tres en raya en Java» y la pastilla Java activa | Correcto | [captura](img/pruebas-filtro-etiqueta.jpg) |
+| F1 | Listado público | Abrir `index.php` sin sesión | Tarjetas con los 14 proyectos públicos, cada una con su portada; no aparecen los privados | Correcto | [captura](img/pruebas-listado.jpg) |
+| F2 | Filtro por etiqueta | Pulsar la etiqueta **Java** | Solo los 3 proyectos públicos con Java («Tres en raya en Java», «Tres en raya por consola» y «Procesador de pedidos») y la pastilla Java activa | Correcto | [captura](img/pruebas-filtro-etiqueta.jpg) |
 | F3 | Detalle de proyecto | Abrir un proyecto desde su tarjeta | Título, autor, fecha, etiquetas, descripción y enlace al repositorio | Correcto | [captura](img/pruebas-detalle.jpg) |
 | F4 | Registro con datos no válidos | Nombre `J4`, email sin @ y contraseña corta → **Crear cuenta** | El JavaScript bloquea el envío y marca los tres campos con su mensaje | Correcto | [captura](img/pruebas-registro-errores.jpg) |
 | F5 | Registro correcto | Nombre, email nuevo y contraseña válida → **Crear cuenta** | Se guarda el usuario (contraseña con `password_hash`) y redirige al login con «Cuenta creada correctamente» | Correcto | [captura](img/pruebas-registro-ok.jpg) |
 | F6 | Login incorrecto | Email válido y contraseña errónea | «Email o contraseña incorrectos», sin decir cuál de los dos falla | Correcto | [captura](img/pruebas-login-error.jpg) |
-| F7 | Login correcto | `lucia@devfolio.test` / `Prueba123` | Entra en **Mis proyectos** con sus 3 proyectos, uno de ellos privado | Correcto | [captura](img/pruebas-mis-proyectos.jpg) |
-| F8 | Proyecto privado propio | Con la sesión de Lucía, abrir `proyecto.php?id=3` | Se ve el proyecto con la insignia **Privado** y el botón **Editar** | Correcto | [captura](img/pruebas-privado-propio.jpg) |
+| F7 | Login correcto | `lucia@devfolio.test` / `Prueba123` | Entra en **Mis proyectos** con sus 2 proyectos, uno de ellos privado | Correcto | [captura](img/pruebas-mis-proyectos.jpg) |
+| F8 | Proyecto privado propio | Con la sesión de Lucía, abrir `proyecto.php?id=2` | Se ve el proyecto con la insignia **Privado** y el botón **Editar** | Correcto | [captura](img/pruebas-privado-propio.jpg) |
 | F9 | Alta de proyecto (CREATE) | **Nuevo proyecto** → título, descripción, etiqueta PHP y portada PNG → **Guardar** | INSERT del proyecto y de sus etiquetas en una transacción; mensaje «Proyecto creado»; aparece en el listado con su portada | Correcto | [captura](img/pruebas-crear-xss.jpg) |
 | F10 | Modificación (UPDATE) | **Editar** → cambiar título y visibilidad a privado → **Guardar** | UPDATE del proyecto; mensaje «Proyecto actualizado»; insignia **Privado** | Correcto | [captura](img/pruebas-editar.jpg) |
 | F11 | Privado no visible para otro usuario | Cerrar sesión, entrar como Carlos y abrir el proyecto privado de Lucía | «Proyecto no disponible» (mismo mensaje que si no existiera) | Correcto | [captura](img/pruebas-privado-otro-usuario.jpg) |
-| F12 | Privado no visible sin sesión | Sin sesión, abrir `proyecto.php?id=3` | «Proyecto no disponible» | Correcto | [captura](img/pruebas-privado-sin-sesion.jpg) |
+| F12 | Privado no visible sin sesión | Sin sesión, abrir `proyecto.php?id=2` | «Proyecto no disponible» | Correcto | [captura](img/pruebas-privado-sin-sesion.jpg) |
 | F13 | Eliminación (DELETE) | **Eliminar** → aceptar la confirmación | Pide confirmación con el título; DELETE por POST (se borran también sus etiquetas y su portada); mensaje «Proyecto eliminado» | Correcto | [captura](img/pruebas-eliminar.jpg) |
 | F14 | Perfil | **Mi perfil** → cambiar la bio y subir un avatar → **Guardar cambios** | Mensaje «Perfil actualizado»; el avatar y la bio salen en el portfolio | Correcto | [captura](img/pruebas-perfil.jpg) · [portfolio](img/pruebas-perfil-portfolio.jpg) |
 | F15 | Cerrar sesión | **Cerrar sesión** | Se destruye la sesión y vuelve al login con «Has cerrado sesión» | Correcto | — |
+| F16 | Quitar la portada | Editar un proyecto con portada → marcar **Quitar la portada actual** → **Guardar** | La portada se pone a NULL; la tarjeta muestra un hueco con la misma proporción 16:9 y la rejilla no se descuadra | Correcto | [captura](img/pruebas-sin-portada.jpg) |
+| F17 | Quitar el avatar | **Mi perfil** → marcar **Quitar el avatar** → **Guardar cambios** | Mensaje «Perfil actualizado»; el portfolio se muestra sin avatar. Si a la vez se sube una imagen nueva, se queda la nueva | Correcto | — |
 
 ## 3. Casos límite y seguridad
 
@@ -39,11 +41,12 @@ Pruebas manuales hechas sobre la instalación local descrita en [instalacion.md]
 | L2 | Campos vacíos | Enviar el formulario de proyecto con el título vacío | El JavaScript lo impide; si se desactiva JavaScript, el servidor devuelve el error y no guarda nada | Correcto | — |
 | L3 | `<script>` en un campo | Título `<script>alert('xss')</script> Proyecto de prueba` | Se guarda y se muestra como texto (`htmlspecialchars`); no se ejecuta ningún script | Correcto | [captura](img/pruebas-crear-xss.jpg) |
 | L4 | Archivo que no es una imagen | Subir como portada un archivo de texto renombrado a `.png` | «Solo se permiten imágenes JPG, PNG, WEBP o GIF» (se comprueba el tipo real con `mime_content_type`); no se guarda el proyecto | Correcto | [captura](img/pruebas-imagen-no-valida.jpg) |
-| L5 | Editar un proyecto ajeno | Con la sesión de Lucía, abrir `proyecto-form.php?id=4` (proyecto de Carlos) | Redirige a **Mis proyectos** con «El proyecto no existe o no es tuyo» | Correcto | [captura](img/pruebas-editar-ajeno.jpg) |
+| L5 | Editar un proyecto ajeno | Con la sesión de Lucía, abrir `proyecto-form.php?id=3` (proyecto de Carlos) | Redirige a **Mis proyectos** con «El proyecto no existe o no es tuyo» | Correcto | [captura](img/pruebas-editar-ajeno.jpg) |
 | L6 | Id inexistente o no numérico | `proyecto.php?id=999`, `proyecto.php?id=-1` y `portfolio.php?u=99` | Código 404 y mensaje «no disponible» / «no encontrado», sin errores de PHP | Correcto | — |
 | L7 | Filtro con valor no válido | `index.php?etiqueta=abc` | `filter_input` lo descarta y se muestran todos los proyectos | Correcto | — |
 | L8 | Más de 5 etiquetas | Marcar 6 casillas en el formulario | El JavaScript desmarca la sexta y avisa; el servidor también rechaza más de 5 | Correcto | Ver la [guía de uso](guia-uso.md) |
 | L9 | Email repetido | Registrarse con `lucia@devfolio.test` | «Ya existe una cuenta con ese email» (comprobación previa y control del error 23000) | Correcto | — |
+| L10 | URL con un esquema que no es web | Enviar `javascript://x%0Aalert(1)` como URL del repositorio saltándose la validación del navegador | «La URL del repositorio no es válida»: además de `FILTER_VALIDATE_URL`, el servidor exige que el esquema sea `http` o `https`; no se guarda nada | Correcto | [captura](img/pruebas-url-no-valida.jpg) |
 
 ## 4. JavaScript, depuración y cookie
 

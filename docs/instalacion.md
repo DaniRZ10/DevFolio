@@ -58,7 +58,7 @@ define('DB_PASS', '');
 
 Si el usuario de MySQL tiene contraseña, se escribe en `DB_PASS`.
 
-Las imágenes que suben los usuarios (portadas y avatares) se guardan en la carpeta `uploads/`, que ya existe en el repositorio. Solo se suben al repositorio los avatares de los datos de prueba (`uploads/semilla/`); lo que se suba desde la aplicación queda fuera por `.gitignore`. En Windows con XAMPP no hace falta cambiar permisos.
+Las imágenes que suben los usuarios (portadas y avatares) se guardan en la carpeta `uploads/`, que ya existe en el repositorio. Solo se suben al repositorio los avatares y las portadas de los datos de prueba (`uploads/semilla/`); lo que se suba desde la aplicación queda fuera por `.gitignore`. En Windows con XAMPP no hace falta cambiar permisos.
 
 ## 6. Abrir la aplicación
 
@@ -78,25 +78,19 @@ Todos los usuarios de `schema.sql` tienen la contraseña **Prueba123**.
 | Daniel Ríos | `daniel@devfolio.test` |
 | Irene Pascual | `irene@devfolio.test` |
 | Juan Carlos Macías | `juancarlos@devfolio.test` |
-| Sergio Navarro | `sergionavarro@test.com` |
 | Paula Romero | `paularomero@test.com` |
 | Álvaro Torres | `alvarotorres@test.com` |
-| Elena Castillo | `elenacastillo@test.com` |
-| Hugo Morales | `hugomorales@test.com` |
 | Nerea Ortega | `nereaortega@test.com` |
-| Adrián Vidal | `adrianvidal@test.com` |
-| Claudia Serrano | `claudiaserrano@test.com` |
 | Raúl Delgado | `rauldelgado@test.com` |
-| Alba Herrera | `albaherrera@test.com` |
 
-Cada uno tiene su avatar en `uploads/semilla/`. Del 7 al 16 son compañeros de clase ficticios, cada uno con al menos un proyecto público y otro privado.
+Cada uno tiene su avatar en `uploads/semilla/` y cada proyecto su portada en `uploads/semilla/portadas/`. Del 7 al 10 son compañeros de clase ficticios. Los enlaces de los proyectos llevan a repositorios reales del grupo en GitHub.
 
 ## 8. Comprobar que funciona
 
-1. En `http://localhost/DevFolio/` aparecen 17 proyectos públicos en tarjetas. Al pulsar una etiqueta (por ejemplo **Java**) solo quedan los proyectos con esa etiqueta.
-2. **Portfolios** muestra los 16 usuarios con su avatar; al abrir uno se ve su perfil y sus proyectos públicos.
-3. Abrir `http://localhost/DevFolio/proyecto.php?id=3` sin sesión: muestra «Proyecto no disponible», porque es un proyecto privado.
-4. **Iniciar sesión** con `lucia@devfolio.test` / `Prueba123`: se abre **Mis proyectos** con sus 3 proyectos, uno de ellos privado. Ahora `proyecto.php?id=3` sí se ve.
+1. En `http://localhost/DevFolio/` aparecen 14 proyectos públicos en tarjetas, cada uno con su portada. Al pulsar una etiqueta (por ejemplo **Java**) solo quedan los proyectos con esa etiqueta.
+2. **Portfolios** muestra los 10 usuarios con su avatar; al abrir uno se ve su perfil y sus proyectos públicos.
+3. Abrir `http://localhost/DevFolio/proyecto.php?id=2` sin sesión: muestra «Proyecto no disponible», porque es un proyecto privado.
+4. **Iniciar sesión** con `lucia@devfolio.test` / `Prueba123`: se abre **Mis proyectos** con sus 2 proyectos, uno de ellos privado. Ahora `proyecto.php?id=2` sí se ve.
 5. Crear un proyecto nuevo con **Nuevo proyecto**, editarlo y eliminarlo; tras cada operación aparece un mensaje de confirmación.
 6. Pulsar **Modo oscuro**: cambia el tema y se mantiene al recargar la página (se guarda en la cookie `tema`).
 

@@ -33,7 +33,7 @@ Una vez iniciada la sesión, cada usuario dispone de un panel privado para admin
   * **URL del repositorio** (opcional).
   * **Visibilidad** (`publico` visible en el portfolio público, o `privado` visible solo para su autor).
   * **Etiquetas** (selección múltiple de hasta un máximo de 5 etiquetas del catálogo).
-  * **Imagen de portada** (opcional, formatos JPG, PNG, WEBP o GIF con límite de 2 MB).
+  * **Imagen de portada** (opcional, formatos JPG, PNG, WEBP o GIF con límite de 2 MB). Al editar, la casilla **Quitar la portada actual** la elimina; si no hay portada, la tarjeta muestra un hueco del mismo tamaño.
 * **Eliminación (`proyecto-eliminar.php`):** Permite borrar un proyecto propio mediante envío `POST` tras confirmar la acción.
 
 ---
@@ -91,7 +91,7 @@ Estas páginas no necesitan sesión. Muestran solo los proyectos **públicos**; 
 
 ## 6. Perfil, tema y página «Cómo funciona»
 
-* **Mi perfil (`perfil.php`):** permite cambiar el nombre, la bio (hasta 500 caracteres) y el avatar (JPG, PNG, WEBP o GIF de hasta 2 MB). Los cambios se ven al momento en el portfolio. El formulario se valida con el mismo `Validador` que el resto.
+* **Mi perfil (`perfil.php`):** permite cambiar el nombre, la bio (hasta 500 caracteres) y el avatar (JPG, PNG, WEBP o GIF de hasta 2 MB), que también se puede quitar con la casilla **Quitar el avatar**. Los cambios se ven al momento en el portfolio. El formulario se valida con el mismo `Validador` que el resto.
 * **Tema claro u oscuro:** el botón **Modo oscuro** / **Modo claro** de la cabecera cambia el tema y lo recuerda en la cookie `tema` durante un año, también al volver otro día.
 * **Cómo funciona (`acerca.php`):** explica el uso de la aplicación con una guía en seis pasos, una animación, un vídeo tutorial y su versión narrada en audio. Al final están los **créditos multimedia** (`acerca.php#creditos`), enlazados también desde el pie de todas las páginas.
 

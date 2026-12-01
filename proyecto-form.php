@@ -60,7 +60,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($proyecto['descripcion'] === '' || mb_strlen($proyecto['descripcion']) > 2000) {
         $errores[] = 'La descripción es obligatoria y no puede superar los 2000 caracteres.';
     }
-    if ($proyecto['url_repo'] !== '' && (!filter_var($proyecto['url_repo'], FILTER_VALIDATE_URL) || mb_strlen($proyecto['url_repo']) > 255)) {
+    // FILTER_VALIDATE_URL admite esquemas como javascript:, por eso se exige además http o https
+    $esquemaUrl = strtolower((string) parse_url($proyecto['url_repo'], PHP_URL_SCHEME));
+    if ($proyecto['url_repo'] !== '' && (!filter_var($proyecto['url_repo'], FILTER_VALIDATE_URL)
+        || !in_array($esquemaUrl, ['http', 'https'], true) || mb_strlen($proyecto['url_repo']) > 255)) {
         $errores[] = 'La URL del repositorio no es válida.';
     }
     if (!in_array($proyecto['visibilidad'], ['publico', 'privado'], true)) {
@@ -88,6 +91,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $portadaAnterior = $proyecto['portada'];
         if ($portadaNueva) {
             $proyecto['portada'] = $portadaNueva;
+        } elseif ($esEdicion && filter_input(INPUT_POST, 'quitar_portada')) {
+            // Si se sube una imagen nueva, manda la nueva; si no, se puede quitar la actual
+            $proyecto['portada'] = null;
         }
 
         $datos = [
@@ -129,8 +135,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdo->commit();
 
-            // Si se ha cambiado la portada, se borra el archivo de la anterior
-            if ($portadaNueva && $portadaAnterior) {
+            // Si se ha cambiado o quitado la portada, se borra el archivo de la anterior
+            if ($portadaAnterior && $proyecto['portada'] !== $portadaAnterior) {
                 borrarImagen($portadaAnterior);
             }
 
@@ -216,6 +222,10 @@ require 'includes/cabecera.php';
         <label for="portada" class="form-label">Imagen de portada (opcional, JPG, PNG, WEBP o GIF, máximo 2 MB)</label>
         <?php if ($proyecto['portada']): ?>
             <p><img src="uploads/<?= htmlspecialchars($proyecto['portada']) ?>" alt="Portada actual" class="img-thumbnail" width="200"></p>
+            <div class="form-check mb-2">
+                <input type="checkbox" id="quitar_portada" name="quitar_portada" value="1" class="form-check-input">
+                <label for="quitar_portada" class="form-check-label">Quitar la portada actual</label>
+            </div>
         <?php endif; ?>
         <input type="file" id="portada" name="portada" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
     </div>
